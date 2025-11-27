@@ -1,0 +1,36 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+    <h2>在庫一覧</h2>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>商品名</th>
+                <th>在庫数</th>
+                <th>単価</th>
+                <th>登録日時</th>
+                <th>操作</th> 
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.price }}円</td>
+                <td>{{ item.created_at|date:"Y/m/d H:i" }}</td>
+                <td><a href="{% url 'takeout' pk=item.pk %}">出庫</a></td> 
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">在庫がありません。</td></tr> {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

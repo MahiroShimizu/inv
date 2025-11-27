@@ -1,0 +1,13 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+    <h2>お問い合わせ</h2>
+
+    <p>以下のリンクをクリックすると、メールアプリケーションが起動します。</p>
+    <p>必要事項を入力の上、送信してください。</p>
+
+    <a href="mailto:admin@example.com?subject=在庫管理システムに関する問い合わせ&body=【ご担当者様】%0D%0A%0D%0A[ここに問い合わせ内容を入力してください]%0D%0A%0D%0A----------------------%0D%0A氏名:%0D%0Aメールアドレス:" 
+       style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+        メールアプリを起動して問い合わせる
+    </a>
+
+    {% endblock %}

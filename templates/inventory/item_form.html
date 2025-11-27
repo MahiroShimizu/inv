@@ -1,0 +1,9 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+    <h2>在庫登録</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">登録</button>
+    </form>
+{% endblock %}

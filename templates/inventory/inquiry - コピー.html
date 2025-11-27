@@ -1,0 +1,10 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+    <h2>お問い合わせ</h2>
+    <p>管理者にメールを送信します。</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">送信</button>
+    </form>
+{% endblock %}

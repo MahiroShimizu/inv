@@ -1,0 +1,26 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+    <h2>在庫出庫: {{ item.name }}</h2>
+
+    <p>現在の在庫数: {{ item.quantity }} 個</p>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <div style="color: red;">
+                入力にエラーがあります。
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{ field.label }}: {{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+        <button type="submit">出庫を実行</button>
+    </form>
+    
+    <p><a href="{% url 'item_list' %}">在庫一覧に戻る</a></p>
+{% endblock %}
